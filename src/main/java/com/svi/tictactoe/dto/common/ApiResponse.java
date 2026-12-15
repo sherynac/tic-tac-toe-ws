@@ -4,20 +4,20 @@ import java.util.List;
 
 public class ApiResponse <T>{
 
-    private List<T> data;
+    private List<T> list;
     private String msg;
 
-    public ApiResponse(List<T> data, String msg) {
-        this.data = data;
+    public ApiResponse(List<T> list, String msg) {
+        this.list = list;
         this.msg = msg;
     }
 
-    public List<T> getData() {
-        return data;
+    public List<T> getList() {
+        return list;
     }
 
-    public void setData(List<T> data) {
-        this.data = data;
+    public void setList(List<T> list) {
+        this.list = list;
     }
 
     public String getMsg() {
