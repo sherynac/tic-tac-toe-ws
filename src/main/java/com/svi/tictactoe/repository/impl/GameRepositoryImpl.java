@@ -20,6 +20,8 @@ public class GameRepositoryImpl implements GameRepository {
 
     @Override
     public boolean gameFileExists(String gameId) {
+        System.out.println("game folder: " + RECORDS.toAbsolutePath());
+
         return Files.exists(RECORDS.resolve(gameId + ".txt"));
     }
 

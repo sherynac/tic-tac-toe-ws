@@ -1,4 +1,37 @@
 package com.svi.tictactoe.service.impl;
 
-public class PlayerServiceImpl {
+import com.svi.tictactoe.dto.response.GameResponse;
+import com.svi.tictactoe.exceptions.NotFoundException;
+import com.svi.tictactoe.repository.PlayerRepository;
+import com.svi.tictactoe.service.PlayerService;
+
+import javax.enterprise.context.ApplicationScoped;
+import javax.inject.Inject;
+import java.util.ArrayList;
+import java.util.List;
+
+@ApplicationScoped
+public class PlayerServiceImpl implements PlayerService {
+    PlayerRepository playerRepository;
+
+    @Inject
+    PlayerServiceImpl(PlayerRepository playerRepository) {
+        this.playerRepository = playerRepository;
+    }
+
+    @Override
+    public List<GameResponse> getPlayerGames(String playerId) {
+        if (!playerRepository.playerExists(playerId)) {
+            throw new NotFoundException();
+        }
+
+        List<String> playerGames = playerRepository.getPlayerGames(playerId);
+        List<GameResponse> gameIds = new ArrayList<>();
+
+        for (String gameId : playerGames) {
+            gameIds.add(new GameResponse(gameId));
+        }
+
+        return gameIds;
+    }
 }

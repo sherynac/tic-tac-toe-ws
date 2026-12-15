@@ -2,16 +2,16 @@ package com.svi.tictactoe.mapper;
 
 import com.svi.tictactoe.dto.common.ApiResponse;
 
-import com.svi.tictactoe.exceptions.NotFound;
+import com.svi.tictactoe.exceptions.NotFoundException;
 
 import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 import javax.ws.rs.ext.ExceptionMapper;
 
-public class NotFoundExceptionMapper implements ExceptionMapper<NotFound> {
+public class NotFoundExceptionMapper implements ExceptionMapper<NotFoundException> {
 
     @Override
-    public Response toResponse(NotFound exception) {
+    public Response toResponse(NotFoundException exception) {
 
         ApiResponse<Void> response = new ApiResponse<>(null, exception.getMessage());
         return Response.status(Response.Status.NOT_FOUND)
