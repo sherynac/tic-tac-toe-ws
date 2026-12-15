@@ -1,5 +1,6 @@
 package com.svi.tictactoe.repository.impl;
 
+import com.svi.tictactoe.dto.response.MoveResponse;
 import com.svi.tictactoe.models.Move;
 import com.svi.tictactoe.repository.GameRepository;
 
@@ -11,7 +12,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 @ApplicationScoped
 public class GameRepositoryImpl implements GameRepository {
@@ -88,5 +91,29 @@ public class GameRepositoryImpl implements GameRepository {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+    }
+
+    @Override
+    public List<Move> getMoves(String gameId) {
+        List<Move> moves = new ArrayList<>();
+        try {
+            for (String line : Files.readAllLines(RECORDS.resolve(gameId + ".txt"))) {
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
+                String[] parts = line.split(",");
+
+                moves.add(new Move(
+                        parts[0],
+                        parts[1],
+                        parts[2].charAt(0),
+                        Integer.parseInt(parts[3]),
+                        LocalDateTime.parse(parts[4])));
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+        return moves;
     }
 }
