@@ -46,7 +46,7 @@ public class GameController {
     @GET
     @Path("{gameId}")
     @Produces(MediaType.APPLICATION_JSON)
-    public Response getGameDetails(String gameId) {
+    public Response getGameDetails(@PathParam("gameId") String gameId) {
 
         List<MoveResponse> moves = gameService.getMoves(gameId);
 
