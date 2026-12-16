@@ -4,9 +4,6 @@ import javax.ws.rs.BadRequestException;
 import java.util.UUID;
 import java.util.regex.Pattern;
 
-/**
- * Validates UUID values before they are used as file names.
- */
 public final class UuidValidator {
 
     public static final String UUID_PATTERN =

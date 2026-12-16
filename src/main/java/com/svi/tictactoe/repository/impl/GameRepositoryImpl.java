@@ -4,6 +4,7 @@ import com.svi.tictactoe.config.RecordsConfig;
 import com.svi.tictactoe.constant.DateFormats;
 import com.svi.tictactoe.models.Move;
 import com.svi.tictactoe.repository.GameRepository;
+import com.svi.tictactoe.util.RecordFiles;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -63,16 +64,15 @@ public class GameRepositoryImpl implements GameRepository {
     public void saveMove(Move move) {
         createGameFile(move.getGameId());
 
-        LocalDateTime dateSave = move.getDateSave() == null
-                ? LocalDateTime.now()
-                : move.getDateSave();
+        LocalDateTime dateSave = move.getDateSave();
 
         String line = String.join(",",
                 move.getGameId(),
                 move.getPlayerId(),
                 String.valueOf(move.getSymbol()),
                 String.valueOf(move.getLocation()),
-                dateSave.format(DateFormats.DATE_SAVE_FORMATTER));
+                dateSave.format(DateFormats.DATE_SAVE_FORMATTER),
+                move.getPlayerName() == null ? "" : move.getPlayerName());
 
         try {
             Files.write(gameFile(move.getGameId()),
@@ -132,11 +132,13 @@ public class GameRepositoryImpl implements GameRepository {
                     continue;
                 }
 
-                String[] parts = line.split(",", -1);
+                String[] parts = line.split(",", 6);
+                String playerName = parts.length >= 6 ? parts[5] : null;
 
                 moves.add(new Move(
                         parts[0],
                         parts[1],
+                        playerName,
                         parts[2].charAt(0),
                         Integer.parseInt(parts[3]),
                         parseDateSave(parts[4])));
@@ -151,7 +153,6 @@ public class GameRepositoryImpl implements GameRepository {
         try {
             return LocalDateTime.parse(value, DateFormats.DATE_SAVE_FORMATTER);
         } catch (DateTimeParseException exception) {
-            // Keep compatibility with records written in ISO-8601 format.
             return LocalDateTime.parse(value);
         }
     }

@@ -2,6 +2,7 @@ package com.svi.tictactoe.service.impl;
 
 import com.svi.tictactoe.dto.response.GameResponse;
 import com.svi.tictactoe.dto.response.PlayerResponse;
+import com.svi.tictactoe.models.Player;
 import com.svi.tictactoe.repository.PlayerRepository;
 import com.svi.tictactoe.service.PlayerService;
 
@@ -28,8 +29,8 @@ public class PlayerServiceImpl implements PlayerService {
     public List<PlayerResponse> getAllPlayers() {
         List<PlayerResponse> players = new ArrayList<>();
 
-        for (String playerId : playerRepository.getAllPlayerIds()) {
-            players.add(new PlayerResponse(playerId));
+        for (Player player : playerRepository.getAllPlayers()) {
+            players.add(new PlayerResponse(player.getPlayerId(), player.getPlayerName()));
         }
 
         return players;

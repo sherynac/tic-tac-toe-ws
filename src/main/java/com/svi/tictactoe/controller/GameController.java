@@ -36,7 +36,7 @@ public class GameController {
     }
 
     @POST
-    @Path("moves")
+    @Path("save")
     @Consumes(MediaType.APPLICATION_JSON)
     @Produces(MediaType.APPLICATION_JSON)
     public Response saveMove(@Valid @NotNull SaveMoveRequest request) {

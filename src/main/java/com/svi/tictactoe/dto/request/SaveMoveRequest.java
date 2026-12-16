@@ -25,6 +25,11 @@ public class SaveMoveRequest {
     @JsonbProperty("playerid")
     private String playerId;
 
+    @NotBlank
+    @Pattern(regexp = "^[^\\r\\n]*$", message = "playerName must not contain line breaks")
+    @JsonbProperty("playerName")
+    private String playerName;
+
     @NotNull
     private Character symbol;
 
@@ -41,10 +46,11 @@ public class SaveMoveRequest {
     public SaveMoveRequest() {
     }
 
-    public SaveMoveRequest(String gameId, String playerId, Character symbol,
-                           Integer location, LocalDateTime dateSave) {
+    public SaveMoveRequest(String gameId, String playerId, String playerName,
+                           Character symbol, Integer location, LocalDateTime dateSave) {
         this.gameId = gameId;
         this.playerId = playerId;
+        this.playerName = playerName;
         this.symbol = symbol;
         this.location = location;
         this.dateSave = dateSave;
@@ -68,6 +74,16 @@ public class SaveMoveRequest {
     @JsonbProperty("playerid")
     public void setPlayerId(String playerId) {
         this.playerId = playerId;
+    }
+
+    @JsonbProperty("playerName")
+    public String getPlayerName() {
+        return playerName;
+    }
+
+    @JsonbProperty("playerName")
+    public void setPlayerName(String playerName) {
+        this.playerName = playerName;
     }
 
     public Character getSymbol() {

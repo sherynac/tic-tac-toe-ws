@@ -1,7 +1,9 @@
 package com.svi.tictactoe.repository.impl;
 
 import com.svi.tictactoe.config.RecordsConfig;
+import com.svi.tictactoe.models.Player;
 import com.svi.tictactoe.repository.PlayerRepository;
+import com.svi.tictactoe.util.RecordFiles;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
@@ -10,8 +12,11 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.TreeSet;
 
 @ApplicationScoped
 public class PlayerRepositoryImpl implements PlayerRepository {
@@ -37,18 +42,60 @@ public class PlayerRepositoryImpl implements PlayerRepository {
     }
 
     @Override
-    public List<String> getAllPlayerIds() {
-        List<String> playerIds = new ArrayList<>();
+    public List<Player> getAllPlayers() {
+        List<Path> files = RecordFiles.list(recordsConfig.getRecordsDirectory());
+        Set<String> playerIds = new TreeSet<>();
+        List<Path> gameFiles = new ArrayList<>();
 
-        for (Path file : RecordFiles.list(recordsConfig.getRecordsDirectory())) {
+        for (Path file : files) {
             String firstLine = RecordFiles.firstNonEmptyLine(file);
-            if (firstLine != null && !firstLine.contains(",")) {
+            if (firstLine == null) {
+                continue;
+            }
+
+            if (firstLine.contains(",")) {
+                gameFiles.add(file);
+            } else {
                 playerIds.add(RecordFiles.id(file));
             }
         }
 
-        Collections.sort(playerIds);
-        return playerIds;
+        Map<String, String> playerNames = new HashMap<>();
+        for (Path gameFile : gameFiles) {
+            collectPlayerNames(gameFile, playerIds, playerNames);
+        }
+
+        List<Player> players = new ArrayList<>();
+        for (String playerId : playerIds) {
+            Player player = new Player();
+            player.setPlayerId(playerId);
+            player.setPlayerName(playerNames.get(playerId));
+            players.add(player);
+        }
+
+        return players;
+    }
+
+    private void collectPlayerNames(Path gameFile, Set<String> playerIds,
+                                    Map<String, String> playerNames) {
+        try {
+            for (String line : Files.readAllLines(gameFile)) {
+                if (line.trim().isEmpty()) {
+                    continue;
+                }
+
+                String[] parts = line.split(",", 6);
+                if (parts.length < 2 || !playerIds.contains(parts[1])) {
+                    continue;
+                }
+
+                if (parts.length >= 6 && !parts[5].trim().isEmpty()) {
+                    playerNames.put(parts[1], parts[5].trim());
+                }
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     @Override

@@ -9,6 +9,7 @@ import java.time.LocalDateTime;
 public class MoveResponse {
     private String gameId;
     private String playerId;
+    private String playerName;
     private Character symbol;
     private Integer location;
     private LocalDateTime dateSave;
@@ -16,10 +17,11 @@ public class MoveResponse {
     public MoveResponse() {
     }
 
-    public MoveResponse(String gameId, String playerId, Character symbol,
-                         Integer location, LocalDateTime dateSave) {
+    public MoveResponse(String gameId, String playerId, String playerName, Character symbol,
+                        Integer location, LocalDateTime dateSave) {
         this.gameId = gameId;
         this.playerId = playerId;
+        this.playerName = playerName;
         this.symbol = symbol;
         this.location = location;
         this.dateSave = dateSave;
@@ -43,6 +45,16 @@ public class MoveResponse {
     @JsonbProperty("playerid")
     public void setPlayerId(String playerId) {
         this.playerId = playerId;
+    }
+
+    @JsonbProperty("playerName")
+    public String getPlayerName() {
+        return playerName;
+    }
+
+    @JsonbProperty("playerName")
+    public void setPlayerName(String playerName) {
+        this.playerName = playerName;
     }
 
     public Character getSymbol() {
