@@ -14,15 +14,19 @@ import java.util.List;
 
 @ApplicationScoped
 public class GameServiceImpl implements GameService {
-    GameRepository gameRepository;
+    private final GameRepository gameRepository;
 
-    @Inject GameServiceImpl(GameRepository gameRepository) {
+    protected GameServiceImpl() {
+        this(null);
+    }
+
+    @Inject
+    public GameServiceImpl(GameRepository gameRepository) {
         this.gameRepository = gameRepository;
     }
 
     @Override
     public void saveMove(SaveMoveRequest request) {
-
         Move move = new Move(
                 request.getGameId(),
                 request.getPlayerId(),
@@ -31,24 +35,14 @@ public class GameServiceImpl implements GameService {
                 request.getDateSave()
         );
 
-        if (!gameRepository.playerFileExists(request.getPlayerId())) {
-            gameRepository.createPlayerFile(request.getPlayerId());
-        }
-
+        // The repository creates the player and game files when needed.
         gameRepository.savePlayerGame(request.getPlayerId(), request.getGameId());
-
-        if (gameRepository.gameFileExists(request.getGameId())) {
-            gameRepository.createGameFile(request.getGameId());
-        }
-
         gameRepository.saveMove(move);
     }
 
     @Override
     public List<MoveResponse> getMoves(String gameId) {
-
         if (!gameRepository.gameFileExists(gameId)) {
-            System.out.println("game does not exist");
             throw new NotFoundException();
         }
 

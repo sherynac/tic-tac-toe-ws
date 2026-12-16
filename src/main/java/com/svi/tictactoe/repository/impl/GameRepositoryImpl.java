@@ -1,17 +1,19 @@
 package com.svi.tictactoe.repository.impl;
 
-import com.svi.tictactoe.dto.response.MoveResponse;
+import com.svi.tictactoe.config.RecordsConfig;
+import com.svi.tictactoe.constant.DateFormats;
 import com.svi.tictactoe.models.Move;
 import com.svi.tictactoe.repository.GameRepository;
 
 import javax.enterprise.context.ApplicationScoped;
+import javax.inject.Inject;
 import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -19,23 +21,39 @@ import java.util.List;
 @ApplicationScoped
 public class GameRepositoryImpl implements GameRepository {
 
-    private static final Path RECORDS = Paths.get("records");
+    private final RecordsConfig recordsConfig;
 
-    @Override
-    public boolean gameFileExists(String gameId) {
-        System.out.println("game folder: " + RECORDS.toAbsolutePath());
+    protected GameRepositoryImpl() {
+        this(null);
+    }
 
-        return Files.exists(RECORDS.resolve(gameId + ".txt"));
+    @Inject
+    public GameRepositoryImpl(RecordsConfig recordsConfig) {
+        this.recordsConfig = recordsConfig;
+    }
+
+    private Path recordsDirectory() {
+        return recordsConfig.getRecordsDirectory();
+    }
+
+    private Path gameFile(String gameId) {
+        return recordsDirectory().resolve(gameId + ".txt");
+    }
+
+    private Path playerFile(String playerId) {
+        return recordsDirectory().resolve(playerId + ".txt");
     }
 
     @Override
-    public void createGameFile(String gameId) {
-        if (gameFileExists(gameId)) {
-            return;
-        }
+    public boolean gameFileExists(String gameId) {
+        return Files.exists(gameFile(gameId));
+    }
+
+    private void createGameFile(String gameId) {
         try {
-            Files.createDirectories(RECORDS);
-            Files.createFile(RECORDS.resolve(gameId + ".txt"));
+            Files.createDirectories(recordsDirectory());
+            Files.write(gameFile(gameId), new byte[0],
+                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -45,14 +63,19 @@ public class GameRepositoryImpl implements GameRepository {
     public void saveMove(Move move) {
         createGameFile(move.getGameId());
 
+        LocalDateTime dateSave = move.getDateSave() == null
+                ? LocalDateTime.now()
+                : move.getDateSave();
+
         String line = String.join(",",
                 move.getGameId(),
                 move.getPlayerId(),
                 String.valueOf(move.getSymbol()),
                 String.valueOf(move.getLocation()),
-                LocalDateTime.now().toString());
+                dateSave.format(DateFormats.DATE_SAVE_FORMATTER));
+
         try {
-            Files.write(RECORDS.resolve(move.getGameId() + ".txt"),
+            Files.write(gameFile(move.getGameId()),
                     Collections.singletonList(line),
                     StandardOpenOption.APPEND);
         } catch (IOException e) {
@@ -60,19 +83,11 @@ public class GameRepositoryImpl implements GameRepository {
         }
     }
 
-    @Override
-    public boolean playerFileExists(String playerId) {
-        return Files.exists(RECORDS.resolve(playerId + ".txt"));
-    }
-
-    @Override
-    public void createPlayerFile(String playerId) {
-        if (playerFileExists(playerId)) {
-            return;
-        }
+    private void createPlayerFile(String playerId) {
         try {
-            Files.createDirectories(RECORDS);
-            Files.createFile(RECORDS.resolve(playerId + ".txt"));
+            Files.createDirectories(recordsDirectory());
+            Files.write(playerFile(playerId), new byte[0],
+                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
@@ -81,7 +96,7 @@ public class GameRepositoryImpl implements GameRepository {
     @Override
     public void savePlayerGame(String playerId, String gameId) {
         createPlayerFile(playerId);
-        Path file = RECORDS.resolve(playerId + ".txt");
+        Path file = playerFile(playerId);
         try {
             if (!Files.readAllLines(file).contains(gameId)) {
                 Files.write(file,
@@ -97,23 +112,32 @@ public class GameRepositoryImpl implements GameRepository {
     public List<Move> getMoves(String gameId) {
         List<Move> moves = new ArrayList<>();
         try {
-            for (String line : Files.readAllLines(RECORDS.resolve(gameId + ".txt"))) {
+            for (String line : Files.readAllLines(gameFile(gameId))) {
                 if (line.trim().isEmpty()) {
                     continue;
                 }
 
-                String[] parts = line.split(",");
+                String[] parts = line.split(",", -1);
 
                 moves.add(new Move(
                         parts[0],
                         parts[1],
                         parts[2].charAt(0),
                         Integer.parseInt(parts[3]),
-                        LocalDateTime.parse(parts[4])));
+                        parseDateSave(parts[4])));
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
         return moves;
+    }
+
+    private LocalDateTime parseDateSave(String value) {
+        try {
+            return LocalDateTime.parse(value, DateFormats.DATE_SAVE_FORMATTER);
+        } catch (DateTimeParseException exception) {
+            // Keep compatibility with records written in ISO-8601 format.
+            return LocalDateTime.parse(value);
+        }
     }
 }
