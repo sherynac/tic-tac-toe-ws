@@ -30,6 +30,27 @@
     },
     {
       "name": "Get all games",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('returns a games list and message', function () {",
+              "    var body = pm.response.json();",
+              "    pm.expect(body.list).to.be.an('array');",
+              "    pm.expect(body.msg).to.eql('Records found.');",
+              "    body.list.forEach(function (game) {",
+              "        pm.expect(game.gameid).to.be.a('string');",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [
@@ -53,6 +74,30 @@
     },
     {
       "name": "Get all players",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 200 OK', function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('returns a players list and message', function () {",
+              "    var body = pm.response.json();",
+              "    pm.expect(body.list).to.be.an('array');",
+              "    pm.expect(body.msg).to.eql('Records found.');",
+              "    body.list.forEach(function (player) {",
+              "        pm.expect(player.playerid).to.be.a('string');",
+              "        if (player.playerName !== undefined) {",
+              "            pm.expect(player.playerName).to.be.a('string');",
+              "        }",
+              "    });",
+              "});"
+            ]
+          }
+        }
+      ],
       "request": {
         "method": "GET",
         "header": [
@@ -368,6 +413,47 @@
       }
     },
     {
+      "name": "Get player games - not found",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 404 Not Found', function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test('returns the not found message', function () {",
+              "    pm.expect(pm.response.json().msg).to.eql('Record not found.');",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/tictactoe/api/v1/players/{{missingPlayerId}}/games",
+          "host": [
+            "http://localhost:8080/tictactoe"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "players",
+            "{{missingPlayerId}}",
+            "games"
+          ]
+        }
+      }
+    },
+    {
       "name": "Get game details - not found",
       "request": {
         "method": "GET",
@@ -408,6 +494,10 @@
     {
       "key": "missingGameId",
       "value": "0c6a4e2b-7d9f-4b1e-8a3c-5f2e9d7b6a14"
+    },
+    {
+      "key": "missingPlayerId",
+      "value": "f47ac10b-58cc-4372-a567-0e02b2c3d479"
     }
   ]
 }
