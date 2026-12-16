@@ -69,10 +69,10 @@ public class GameRepositoryImpl implements GameRepository {
         String line = String.join(",",
                 move.getGameId(),
                 move.getPlayerId(),
+                move.getPlayerName(),
                 String.valueOf(move.getSymbol()),
                 String.valueOf(move.getLocation()),
-                dateSave.format(DateFormats.DATE_SAVE_FORMATTER),
-                move.getPlayerName()
+                dateSave.format(DateFormats.DATE_SAVE_FORMATTER)
         );
 
         try {
@@ -134,15 +134,14 @@ public class GameRepositoryImpl implements GameRepository {
                 }
 
                 String[] parts = line.split(",", 6);
-                String playerName = parts.length >= 6 ? parts[5] : null;
 
                 moves.add(new Move(
                         parts[0],
                         parts[1],
-                        playerName,
-                        parts[2].charAt(0),
-                        Integer.parseInt(parts[3]),
-                        parseDateSave(parts[4])));
+                        parts[2],
+                        parts[3].charAt(0),
+                        Integer.parseInt(parts[4]),
+                        parseDateSave(parts[5])));
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e);
