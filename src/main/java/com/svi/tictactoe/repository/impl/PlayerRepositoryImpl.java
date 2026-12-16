@@ -89,8 +89,8 @@ public class PlayerRepositoryImpl implements PlayerRepository {
                     continue;
                 }
 
-                if (parts.length >= 6 && !parts[5].trim().isEmpty()) {
-                    playerNames.put(parts[1], parts[5].trim());
+                if (parts.length >= 6 && !parts[2].trim().isEmpty()) {
+                    playerNames.put(parts[1], parts[2].trim());
                 }
             }
         } catch (IOException e) {
