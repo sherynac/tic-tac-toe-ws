@@ -1,16 +1,16 @@
 package com.svi.tictactoe.models;
 
 import java.time.LocalDateTime;
-import java.util.Date;
 
 public class Move {
     private String gameId;
     private String playerId;
-    private char symbol;
-    private int location;
+    private Character symbol;
+    private Integer location;
     private LocalDateTime dateSave;
 
-    public Move(String gameId, String playerId, char symbol, int location, LocalDateTime dateSave) {
+    public Move(String gameId, String playerId, Character symbol,
+                Integer location, LocalDateTime dateSave) {
         this.gameId = gameId;
         this.playerId = playerId;
         this.symbol = symbol;
@@ -34,19 +34,19 @@ public class Move {
         this.playerId = playerId;
     }
 
-    public char getSymbol() {
+    public Character getSymbol() {
         return symbol;
     }
 
-    public void setSymbol(char symbol) {
+    public void setSymbol(Character symbol) {
         this.symbol = symbol;
     }
 
-    public int getLocation() {
+    public Integer getLocation() {
         return location;
     }
 
-    public void setLocation(int location) {
+    public void setLocation(Integer location) {
         this.location = location;
     }
 

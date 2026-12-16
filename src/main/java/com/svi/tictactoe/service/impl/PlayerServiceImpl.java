@@ -12,10 +12,14 @@ import java.util.List;
 
 @ApplicationScoped
 public class PlayerServiceImpl implements PlayerService {
-    PlayerRepository playerRepository;
+    private final PlayerRepository playerRepository;
+
+    protected PlayerServiceImpl() {
+        this(null);
+    }
 
     @Inject
-    PlayerServiceImpl(PlayerRepository playerRepository) {
+    public PlayerServiceImpl(PlayerRepository playerRepository) {
         this.playerRepository = playerRepository;
     }
 
