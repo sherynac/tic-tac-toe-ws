@@ -72,7 +72,8 @@ public class GameRepositoryImpl implements GameRepository {
                 String.valueOf(move.getSymbol()),
                 String.valueOf(move.getLocation()),
                 dateSave.format(DateFormats.DATE_SAVE_FORMATTER),
-                move.getPlayerName() == null ? "" : move.getPlayerName());
+                move.getPlayerName()
+        );
 
         try {
             Files.write(gameFile(move.getGameId()),

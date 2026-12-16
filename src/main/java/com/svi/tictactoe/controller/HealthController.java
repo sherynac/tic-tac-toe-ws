@@ -1,7 +1,7 @@
 package com.svi.tictactoe.controller;
 
 import com.svi.tictactoe.constant.SuccessMessages;
-import com.svi.tictactoe.dto.common.ApiResponse;
+import com.svi.tictactoe.dto.response.ApiResponse;
 
 import javax.enterprise.context.RequestScoped;
 import javax.ws.rs.GET;

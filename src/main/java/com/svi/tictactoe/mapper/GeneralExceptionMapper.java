@@ -6,7 +6,7 @@ import javax.ws.rs.ext.ExceptionMapper;
 import javax.ws.rs.ext.Provider;
 
 import com.svi.tictactoe.constant.ErrorMessages;
-import com.svi.tictactoe.dto.common.ApiResponse;
+import com.svi.tictactoe.dto.response.ApiResponse;
 
 import java.util.logging.Level;
 import java.util.logging.Logger;

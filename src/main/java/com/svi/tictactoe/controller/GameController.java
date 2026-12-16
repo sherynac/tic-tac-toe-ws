@@ -1,7 +1,7 @@
 package com.svi.tictactoe.controller;
 
 import com.svi.tictactoe.constant.SuccessMessages;
-import com.svi.tictactoe.dto.common.ApiResponse;
+import com.svi.tictactoe.dto.response.ApiResponse;
 import com.svi.tictactoe.dto.request.SaveMoveRequest;
 import com.svi.tictactoe.dto.response.GameResponse;
 import com.svi.tictactoe.dto.response.MoveResponse;

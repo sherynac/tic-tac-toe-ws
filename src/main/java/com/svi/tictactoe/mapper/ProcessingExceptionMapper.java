@@ -1,7 +1,7 @@
 package com.svi.tictactoe.mapper;
 
 import com.svi.tictactoe.constant.ErrorMessages;
-import com.svi.tictactoe.dto.common.ApiResponse;
+import com.svi.tictactoe.dto.response.ApiResponse;
 
 import javax.ws.rs.ProcessingException;
 import javax.ws.rs.core.MediaType;
