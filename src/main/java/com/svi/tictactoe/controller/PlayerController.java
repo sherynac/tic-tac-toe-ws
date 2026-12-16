@@ -4,6 +4,7 @@ import com.svi.tictactoe.constant.SuccessMessages;
 import com.svi.tictactoe.dto.common.ApiResponse;
 import com.svi.tictactoe.dto.response.GameResponse;
 import com.svi.tictactoe.service.PlayerService;
+import com.svi.tictactoe.util.UuidValidator;
 
 import javax.enterprise.context.RequestScoped;
 import javax.inject.Inject;
@@ -15,13 +16,13 @@ import javax.ws.rs.core.MediaType;
 import javax.ws.rs.core.Response;
 import java.util.List;
 
-
 @Path("/v1/players")
 @RequestScoped
 public class PlayerController {
-    PlayerService playerService;
+    private PlayerService playerService;
 
-    public PlayerController() {}
+    public PlayerController() {
+    }
 
     @Inject
     public PlayerController(PlayerService playerService) {
@@ -32,6 +33,8 @@ public class PlayerController {
     @Path("{playerId}/games")
     @Produces(MediaType.APPLICATION_JSON)
     public Response getPlayerGames(@PathParam("playerId") String playerId) {
+        UuidValidator.requireValid(playerId, "playerId");
+
         List<GameResponse> gameIds = playerService.getPlayerGames(playerId);
         ApiResponse<GameResponse> response = new ApiResponse<>(gameIds, SuccessMessages.FOUND_RECORD);
 
@@ -40,8 +43,4 @@ public class PlayerController {
                 .entity(response)
                 .build();
     }
-
-
-
-
 }
