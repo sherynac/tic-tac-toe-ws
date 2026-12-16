@@ -2,8 +2,14 @@
          xmlns="http://xmlns.jcp.org/xml/ns/javaee"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
-    <context-param>
-        <param-name>game.history.path</param-name>
-        <param-value>records</param-value>
-    </context-param>
+    <env-entry>
+        <env-entry-name>game.history.path</env-entry-name>
+        <env-entry-type>java.lang.String</env-entry-type>
+        <env-entry-value>records</env-entry-value>
+    </env-entry>
+    <env-entry>
+        <env-entry-name>cors.allowed.origins</env-entry-name>
+        <env-entry-type>java.lang.String</env-entry-type>
+        <env-entry-value>http://localhost:3000,http://localhost:8080</env-entry-value>
+    </env-entry>
 </web-app>
