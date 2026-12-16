@@ -3,6 +3,7 @@ package com.svi.tictactoe.controller;
 import com.svi.tictactoe.constant.SuccessMessages;
 import com.svi.tictactoe.dto.common.ApiResponse;
 import com.svi.tictactoe.dto.response.GameResponse;
+import com.svi.tictactoe.dto.response.PlayerResponse;
 import com.svi.tictactoe.service.PlayerService;
 import com.svi.tictactoe.util.UuidValidator;
 
@@ -27,6 +28,19 @@ public class PlayerController {
     @Inject
     public PlayerController(PlayerService playerService) {
         this.playerService = playerService;
+    }
+
+    @GET
+    @Produces(MediaType.APPLICATION_JSON)
+    public Response getAllPlayers() {
+        List<PlayerResponse> players = playerService.getAllPlayers();
+
+        ApiResponse<PlayerResponse> response = new ApiResponse<>(players, SuccessMessages.FOUND_RECORD);
+
+        return Response
+                .status(Response.Status.OK)
+                .entity(response)
+                .build();
     }
 
     @GET

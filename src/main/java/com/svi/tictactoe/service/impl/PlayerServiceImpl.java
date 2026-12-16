@@ -1,12 +1,13 @@
 package com.svi.tictactoe.service.impl;
 
 import com.svi.tictactoe.dto.response.GameResponse;
-import com.svi.tictactoe.exceptions.NotFoundException;
+import com.svi.tictactoe.dto.response.PlayerResponse;
 import com.svi.tictactoe.repository.PlayerRepository;
 import com.svi.tictactoe.service.PlayerService;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
+import javax.ws.rs.NotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -21,6 +22,17 @@ public class PlayerServiceImpl implements PlayerService {
     @Inject
     public PlayerServiceImpl(PlayerRepository playerRepository) {
         this.playerRepository = playerRepository;
+    }
+
+    @Override
+    public List<PlayerResponse> getAllPlayers() {
+        List<PlayerResponse> players = new ArrayList<>();
+
+        for (String playerId : playerRepository.getAllPlayerIds()) {
+            players.add(new PlayerResponse(playerId));
+        }
+
+        return players;
     }
 
     @Override

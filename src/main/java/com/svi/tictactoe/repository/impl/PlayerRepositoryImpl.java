@@ -10,6 +10,7 @@ import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 @ApplicationScoped
@@ -33,6 +34,21 @@ public class PlayerRepositoryImpl implements PlayerRepository {
     @Override
     public boolean playerExists(String playerId) {
         return Files.exists(playerFile(playerId));
+    }
+
+    @Override
+    public List<String> getAllPlayerIds() {
+        List<String> playerIds = new ArrayList<>();
+
+        for (Path file : RecordFiles.list(recordsConfig.getRecordsDirectory())) {
+            String firstLine = RecordFiles.firstNonEmptyLine(file);
+            if (firstLine != null && !firstLine.contains(",")) {
+                playerIds.add(RecordFiles.id(file));
+            }
+        }
+
+        Collections.sort(playerIds);
+        return playerIds;
     }
 
     @Override
