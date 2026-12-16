@@ -109,6 +109,21 @@ public class GameRepositoryImpl implements GameRepository {
     }
 
     @Override
+    public List<String> getAllGameIds() {
+        List<String> gameIds = new ArrayList<>();
+
+        for (Path file : RecordFiles.list(recordsDirectory())) {
+            String firstLine = RecordFiles.firstNonEmptyLine(file);
+            if (firstLine != null && firstLine.split(",", -1).length >= 5) {
+                gameIds.add(RecordFiles.id(file));
+            }
+        }
+
+        Collections.sort(gameIds);
+        return gameIds;
+    }
+
+    @Override
     public List<Move> getMoves(String gameId) {
         List<Move> moves = new ArrayList<>();
         try {

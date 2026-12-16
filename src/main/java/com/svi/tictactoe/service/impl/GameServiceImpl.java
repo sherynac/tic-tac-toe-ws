@@ -1,14 +1,15 @@
 package com.svi.tictactoe.service.impl;
 
 import com.svi.tictactoe.dto.request.SaveMoveRequest;
+import com.svi.tictactoe.dto.response.GameResponse;
 import com.svi.tictactoe.dto.response.MoveResponse;
-import com.svi.tictactoe.exceptions.NotFoundException;
 import com.svi.tictactoe.models.Move;
 import com.svi.tictactoe.repository.GameRepository;
 import com.svi.tictactoe.service.GameService;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
+import javax.ws.rs.NotFoundException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,6 +39,17 @@ public class GameServiceImpl implements GameService {
         // The repository creates the player and game files when needed.
         gameRepository.savePlayerGame(request.getPlayerId(), request.getGameId());
         gameRepository.saveMove(move);
+    }
+
+    @Override
+    public List<GameResponse> getAllGames() {
+        List<GameResponse> games = new ArrayList<>();
+
+        for (String gameId : gameRepository.getAllGameIds()) {
+            games.add(new GameResponse(gameId));
+        }
+
+        return games;
     }
 
     @Override

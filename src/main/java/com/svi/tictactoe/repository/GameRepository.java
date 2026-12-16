@@ -10,5 +10,7 @@ public interface GameRepository {
 
     void savePlayerGame(String playerId, String gameId);
 
+    List<String> getAllGameIds();
+
     List<Move> getMoves(String gameId);
 }
