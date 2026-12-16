@@ -1,11 +1,10 @@
 package com.svi.tictactoe.constant;
 
-public class SuccessMessages {
+public final class SuccessMessages {
     private SuccessMessages() {
-
     }
 
-    public static String SAVED_RECORD = "Record saved.";
-    public static String FOUND_RECORD = "Records Found";
-
+    public static final String SAVED_RECORD = "Record saved.";
+    public static final String FOUND_RECORD = "Records found.";
+    public static final String HEALTHY = "Service is healthy.";
 }
