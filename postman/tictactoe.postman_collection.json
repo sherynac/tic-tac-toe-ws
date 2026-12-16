@@ -1,0 +1,367 @@
+{
+  "info": {
+    "name": "Tic-Tac-Toe Web Service",
+    "description": "Endpoints for saving moves and reading a player's game history.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Save move",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerId}}\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11 01:00:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/games/moves",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "games",
+            "moves"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Save move - invalid UUID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gameid\": \"not-a-uuid\",\n  \"playerid\": \"{{playerId}}\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11 01:00:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/games/moves",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "games",
+            "moves"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Save move - empty body",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": ""
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/games/moves",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "games",
+            "moves"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Save move - wrong date format",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerId}}\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11T01:00:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/games/moves",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "games",
+            "moves"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Save move - incorrect JSON",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerId}}\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11 01:00:00\"\n"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/games/moves",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "games",
+            "moves"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Save move - missing parameter (location)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('returns 400 Bad Request', function () {",
+              "    pm.response.to.have.status(400);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerId}}\",\n  \"symbol\": \"X\",\n  \"datesave\": \"2021-11-11 01:00:00\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/games/moves",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "games",
+            "moves"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get game details",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/games/{{gameId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "games",
+            "{{gameId}}"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get player games",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/players/{{playerId}}/games",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "players",
+            "{{playerId}}",
+            "games"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get game details - not found",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/games/{{missingGameId}}",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "games",
+            "{{missingGameId}}"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "gameId",
+      "value": "e35f5f93-51f7-4854-af72-fccc6f13bb55"
+    },
+    {
+      "key": "playerId",
+      "value": "5a1c2f0e-8b7d-4c3a-9e6f-2d4b8a7c1e90"
+    },
+    {
+      "key": "missingGameId",
+      "value": "0c6a4e2b-7d9f-4b1e-8a3c-5f2e9d7b6a14"
+    }
+  ]
+}
