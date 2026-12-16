@@ -1,19 +1,23 @@
 package com.svi.tictactoe.dto.response;
 
+import com.svi.tictactoe.constant.DateFormats;
+
+import javax.json.bind.annotation.JsonbDateFormat;
+import javax.json.bind.annotation.JsonbProperty;
 import java.time.LocalDateTime;
 
-//TODO: list of moves in a game
 public class MoveResponse {
     private String gameId;
     private String playerId;
-    private char symbol;
-    private int location;
+    private Character symbol;
+    private Integer location;
     private LocalDateTime dateSave;
 
     public MoveResponse() {
     }
 
-    public MoveResponse(String gameId, String playerId, char symbol, int location, LocalDateTime dateSave) {
+    public MoveResponse(String gameId, String playerId, Character symbol,
+                         Integer location, LocalDateTime dateSave) {
         this.gameId = gameId;
         this.playerId = playerId;
         this.symbol = symbol;
@@ -21,42 +25,49 @@ public class MoveResponse {
         this.dateSave = dateSave;
     }
 
+    @JsonbProperty("gameid")
     public String getGameId() {
         return gameId;
     }
 
+    @JsonbProperty("gameid")
     public void setGameId(String gameId) {
         this.gameId = gameId;
     }
 
+    @JsonbProperty("playerid")
     public String getPlayerId() {
         return playerId;
     }
 
+    @JsonbProperty("playerid")
     public void setPlayerId(String playerId) {
         this.playerId = playerId;
     }
 
-    public char getSymbol() {
+    public Character getSymbol() {
         return symbol;
     }
 
-    public void setSymbol(char symbol) {
+    public void setSymbol(Character symbol) {
         this.symbol = symbol;
     }
 
-    public int getLocation() {
+    public Integer getLocation() {
         return location;
     }
 
-    public void setLocation(int location) {
+    public void setLocation(Integer location) {
         this.location = location;
     }
 
+    @JsonbDateFormat(DateFormats.DATE_SAVE_PATTERN)
+    @JsonbProperty("datesave")
     public LocalDateTime getDateSave() {
         return dateSave;
     }
 
+    @JsonbProperty("datesave")
     public void setDateSave(LocalDateTime dateSave) {
         this.dateSave = dateSave;
     }
