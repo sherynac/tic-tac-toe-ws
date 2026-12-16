@@ -16,14 +16,60 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/v1/health",
+          "raw": "http://localhost:8080/tictactoe/api/v1/health",
           "host": [
-            "{{baseUrl}}"
+            "http://localhost:8080/tictactoe"
           ],
           "path": [
             "api",
             "v1",
             "health"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get all games",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/tictactoe/api/v1/games",
+          "host": [
+            "http://localhost:8080/tictactoe"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "games"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get all players",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "http://localhost:8080/tictactoe/api/v1/players",
+          "host": [
+            "http://localhost:8080/tictactoe"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "players"
           ]
         }
       }
@@ -44,18 +90,18 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerId}}\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11 01:00:00\"\n}"
+          "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerId}}\",\n  \"playerName\": \"Player One\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11 01:00:00\"\n}"
         },
         "url": {
-          "raw": "{{baseUrl}}/api/v1/games/moves",
+          "raw": "http://localhost:8080/tictactoe/api/v1/games/save",
           "host": [
-            "{{baseUrl}}"
+            "http://localhost:8080/tictactoe"
           ],
           "path": [
             "api",
             "v1",
             "games",
-            "moves"
+            "save"
           ]
         }
       }
@@ -76,18 +122,18 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"gameid\": \"not-a-uuid\",\n  \"playerid\": \"{{playerId}}\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11 01:00:00\"\n}"
+          "raw": "{\n  \"gameid\": \"not-a-uuid\",\n  \"playerid\": \"{{playerId}}\",\n  \"playerName\": \"Player One\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11 01:00:00\"\n}"
         },
         "url": {
-          "raw": "{{baseUrl}}/api/v1/games/moves",
+          "raw": "http://localhost:8080/tictactoe/api/v1/games/save",
           "host": [
-            "{{baseUrl}}"
+            "http://localhost:8080/tictactoe"
           ],
           "path": [
             "api",
             "v1",
             "games",
-            "moves"
+            "save"
           ]
         }
       }
@@ -124,15 +170,15 @@
           "raw": ""
         },
         "url": {
-          "raw": "{{baseUrl}}/api/v1/games/moves",
+          "raw": "http://localhost:8080/tictactoe/api/v1/games/save",
           "host": [
-            "{{baseUrl}}"
+            "http://localhost:8080/tictactoe"
           ],
           "path": [
             "api",
             "v1",
             "games",
-            "moves"
+            "save"
           ]
         }
       }
@@ -166,18 +212,18 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerId}}\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11T01:00:00\"\n}"
+          "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerId}}\",\n  \"playerName\": \"Player One\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11T01:00:00\"\n}"
         },
         "url": {
-          "raw": "{{baseUrl}}/api/v1/games/moves",
+          "raw": "http://localhost:8080/tictactoe/api/v1/games/save",
           "host": [
-            "{{baseUrl}}"
+            "http://localhost:8080/tictactoe"
           ],
           "path": [
             "api",
             "v1",
             "games",
-            "moves"
+            "save"
           ]
         }
       }
@@ -211,18 +257,18 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerId}}\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11 01:00:00\"\n"
+          "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerId}}\",\n  \"playerName\": \"Player One\",\n  \"symbol\": \"X\",\n  \"location\": 4,\n  \"datesave\": \"2021-11-11 01:00:00\"\n"
         },
         "url": {
-          "raw": "{{baseUrl}}/api/v1/games/moves",
+          "raw": "http://localhost:8080/tictactoe/api/v1/games/save",
           "host": [
-            "{{baseUrl}}"
+            "http://localhost:8080/tictactoe"
           ],
           "path": [
             "api",
             "v1",
             "games",
-            "moves"
+            "save"
           ]
         }
       }
@@ -256,18 +302,18 @@
         ],
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerId}}\",\n  \"symbol\": \"X\",\n  \"datesave\": \"2021-11-11 01:00:00\"\n}"
+          "raw": "{\n  \"gameid\": \"{{gameId}}\",\n  \"playerid\": \"{{playerId}}\",\n  \"playerName\": \"Player One\",\n  \"symbol\": \"X\",\n  \"datesave\": \"2021-11-11 01:00:00\"\n}"
         },
         "url": {
-          "raw": "{{baseUrl}}/api/v1/games/moves",
+          "raw": "http://localhost:8080/tictactoe/api/v1/games/save",
           "host": [
-            "{{baseUrl}}"
+            "http://localhost:8080/tictactoe"
           ],
           "path": [
             "api",
             "v1",
             "games",
-            "moves"
+            "save"
           ]
         }
       }
@@ -283,9 +329,9 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/v1/games/{{gameId}}",
+          "raw": "http://localhost:8080/tictactoe/api/v1/games/{{gameId}}",
           "host": [
-            "{{baseUrl}}"
+            "http://localhost:8080/tictactoe"
           ],
           "path": [
             "api",
@@ -307,9 +353,9 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/v1/players/{{playerId}}/games",
+          "raw": "http://localhost:8080/tictactoe/api/v1/players/{{playerId}}/games",
           "host": [
-            "{{baseUrl}}"
+            "http://localhost:8080/tictactoe"
           ],
           "path": [
             "api",
@@ -332,9 +378,9 @@
           }
         ],
         "url": {
-          "raw": "{{baseUrl}}/api/v1/games/{{missingGameId}}",
+          "raw": "http://localhost:8080/tictactoe/api/v1/games/{{missingGameId}}",
           "host": [
-            "{{baseUrl}}"
+            "http://localhost:8080/tictactoe"
           ],
           "path": [
             "api",
