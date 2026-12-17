@@ -23,6 +23,7 @@ public class GameServiceImpl implements GameService {
     private final GameRepository gameRepository;
     private final PlayerRepository playerRepository;
     private final MoveMapper moveMapper;
+    private final Object saveLock = new Object();
 
     protected GameServiceImpl() {
         this(null, null, null);
@@ -39,12 +40,14 @@ public class GameServiceImpl implements GameService {
 
     @Override
     public void saveMove(SaveMoveRequest request) {
-        validateLocationIsFree(request.getGameId(), request.getLocation());
+        synchronized (saveLock) {
+            validateLocationIsFree(request.getGameId(), request.getLocation());
 
-        Move move = moveMapper.toModel(request);
+            Move move = moveMapper.toModel(request);
 
-        playerRepository.savePlayerGame(request.getPlayerId(), request.getGameId());
-        gameRepository.saveMove(move);
+            playerRepository.savePlayerGame(request.getPlayerId(), request.getGameId());
+            gameRepository.saveMove(move);
+        }
     }
 
     private void validateLocationIsFree(String gameId, Integer location) {

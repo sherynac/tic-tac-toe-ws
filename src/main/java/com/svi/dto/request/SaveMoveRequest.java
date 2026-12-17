@@ -118,4 +118,9 @@ public class SaveMoveRequest {
     public boolean isSymbolValid() {
         return symbol != null && (symbol == 'X' || symbol == 'O');
     }
+
+    @AssertTrue(message = "gameid and playerid must be different")
+    public boolean isGameAndPlayerIdDifferent() {
+        return gameId == null || playerId == null || !gameId.equalsIgnoreCase(playerId);
+    }
 }
