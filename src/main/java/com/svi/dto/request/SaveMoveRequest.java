@@ -26,7 +26,7 @@ public class SaveMoveRequest {
     private String playerId;
 
     @NotBlank
-    @Pattern(regexp = "^[^\\r\\n]*$", message = "playerName must not contain line breaks")
+    @Pattern(regexp = "^[^,\\r\\n]*$", message = "playerName must not contain commas or line breaks")
     @JsonbProperty("playerName")
     private String playerName;
 
