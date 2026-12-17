@@ -1,8 +1,8 @@
 package com.svi.util;
 
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.util.Collections;
 import java.util.List;
@@ -26,8 +26,10 @@ public final class RecordFiles {
                     .filter(Files::isRegularFile)
                     .filter(path -> path.getFileName().toString().endsWith(RECORD_SUFFIX))
                     .collect(Collectors.toList());
+        } catch (NoSuchFileException e) {
+            return Collections.emptyList();
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            throw new IllegalStateException("Unable to list records directory: " + directory, e);
         }
     }
 
@@ -38,8 +40,10 @@ public final class RecordFiles {
                     .filter(line -> !line.isEmpty())
                     .findFirst()
                     .orElse(null);
+        } catch (NoSuchFileException e) {
+            return null;
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            throw new IllegalStateException("Unable to read record file: " + file, e);
         }
     }
 

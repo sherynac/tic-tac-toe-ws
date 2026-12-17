@@ -8,9 +8,10 @@ import com.svi.util.RecordFiles;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
+import javax.ws.rs.NotFoundException;
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
@@ -50,7 +51,7 @@ public class PlayerRepositoryImpl implements PlayerRepository {
             Files.write(playerFile(playerId), new byte[0],
                     StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            throw new IllegalStateException("Unable to create player file: " + playerFile(playerId), e);
         }
     }
 
@@ -65,7 +66,8 @@ public class PlayerRepositoryImpl implements PlayerRepository {
                         StandardOpenOption.APPEND);
             }
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            throw new IllegalStateException(
+                    "Unable to save game " + gameId + " for player " + playerId, e);
         }
     }
 
@@ -121,8 +123,10 @@ public class PlayerRepositoryImpl implements PlayerRepository {
                     playerNames.put(parts[GameFileFormat.PLAYER_ID_INDEX], parts[GameFileFormat.PLAYER_NAME_INDEX].trim());
                 }
             }
+        } catch (NoSuchFileException e) {
+            // The game file disappeared while scanning; skip it.
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            throw new IllegalStateException("Unable to read player names from: " + gameFile, e);
         }
     }
 
@@ -141,8 +145,10 @@ public class PlayerRepositoryImpl implements PlayerRepository {
                     games.add(line);
                 }
             }
+        } catch (NoSuchFileException e) {
+            throw new NotFoundException();
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            throw new IllegalStateException("Unable to read games for player: " + playerId, e);
         }
         return games;
     }

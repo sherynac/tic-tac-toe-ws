@@ -9,9 +9,10 @@ import com.svi.util.RecordFiles;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
+import javax.ws.rs.NotFoundException;
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.nio.file.Files;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
 import java.time.LocalDateTime;
@@ -53,7 +54,7 @@ public class GameRepositoryImpl implements GameRepository {
             Files.write(gameFile(gameId), new byte[0],
                     StandardOpenOption.CREATE, StandardOpenOption.APPEND);
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            throw new IllegalStateException("Unable to create game file: " + gameFile(gameId), e);
         }
     }
 
@@ -77,7 +78,7 @@ public class GameRepositoryImpl implements GameRepository {
                     Collections.singletonList(line),
                     StandardOpenOption.APPEND);
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            throw new IllegalStateException("Unable to save move for game: " + move.getGameId(), e);
         }
     }
 
@@ -100,8 +101,10 @@ public class GameRepositoryImpl implements GameRepository {
                         Integer.parseInt(parts[GameFileFormat.LOCATION_INDEX]),
                         parseDateSave(parts[GameFileFormat.DATE_INDEX])));
             }
+        } catch (NoSuchFileException e) {
+            throw new NotFoundException();
         } catch (IOException e) {
-            throw new UncheckedIOException(e);
+            throw new IllegalStateException("Unable to read moves for game: " + gameId, e);
         }
         return moves;
     }
