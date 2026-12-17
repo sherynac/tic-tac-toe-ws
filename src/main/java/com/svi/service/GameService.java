@@ -8,6 +8,5 @@ import java.util.List;
 
 public interface GameService {
     void saveMove(SaveMoveRequest request);
-    List<GameResponse> getAllGames();
     List<MoveResponse> getMoves(String gameId);
 }

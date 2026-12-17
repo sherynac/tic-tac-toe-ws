@@ -42,10 +42,6 @@ public class GameRepositoryImpl implements GameRepository {
         return recordsDirectory().resolve(gameId + ".txt");
     }
 
-    private Path playerFile(String playerId) {
-        return recordsDirectory().resolve(playerId + ".txt");
-    }
-
     @Override
     public boolean gameFileExists(String gameId) {
         return Files.exists(gameFile(gameId));
@@ -83,46 +79,6 @@ public class GameRepositoryImpl implements GameRepository {
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
-    }
-
-    private void createPlayerFile(String playerId) {
-        try {
-            Files.createDirectories(recordsDirectory());
-            Files.write(playerFile(playerId), new byte[0],
-                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
-
-    @Override
-    public void savePlayerGame(String playerId, String gameId) {
-        createPlayerFile(playerId);
-        Path file = playerFile(playerId);
-        try {
-            if (!Files.readAllLines(file).contains(gameId)) {
-                Files.write(file,
-                        Collections.singletonList(gameId),
-                        StandardOpenOption.APPEND);
-            }
-        } catch (IOException e) {
-            throw new UncheckedIOException(e);
-        }
-    }
-
-    @Override
-    public List<String> getAllGameIds() {
-        List<String> gameIds = new ArrayList<>();
-
-        for (Path file : RecordFiles.list(recordsDirectory())) {
-            String firstLine = RecordFiles.firstNonEmptyLine(file);
-            if (firstLine != null && firstLine.split(GameFileFormat.FILE_DELIMITER, -1).length >= 5) {
-                gameIds.add(RecordFiles.id(file));
-            }
-        }
-
-        Collections.sort(gameIds);
-        return gameIds;
     }
 
     @Override

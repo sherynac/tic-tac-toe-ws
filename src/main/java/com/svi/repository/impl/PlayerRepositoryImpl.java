@@ -12,7 +12,9 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -40,6 +42,31 @@ public class PlayerRepositoryImpl implements PlayerRepository {
     @Override
     public boolean playerExists(String playerId) {
         return Files.exists(playerFile(playerId));
+    }
+
+    private void createPlayerFile(String playerId) {
+        try {
+            Files.createDirectories(recordsConfig.getRecordsDirectory());
+            Files.write(playerFile(playerId), new byte[0],
+                    StandardOpenOption.CREATE, StandardOpenOption.APPEND);
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
+    }
+
+    @Override
+    public void savePlayerGame(String playerId, String gameId) {
+        createPlayerFile(playerId);
+        Path file = playerFile(playerId);
+        try {
+            if (!Files.readAllLines(file).contains(gameId)) {
+                Files.write(file,
+                        Collections.singletonList(gameId),
+                        StandardOpenOption.APPEND);
+            }
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
+        }
     }
 
     @Override

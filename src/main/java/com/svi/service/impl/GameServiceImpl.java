@@ -3,15 +3,17 @@ package com.svi.service.impl;
 import com.svi.dto.request.SaveMoveRequest;
 import com.svi.dto.response.GameResponse;
 import com.svi.dto.response.MoveResponse;
+import com.svi.mapper.GameMapper;
+import com.svi.mapper.MoveMapper;
 import com.svi.models.Move;
 import com.svi.repository.GameRepository;
+import com.svi.repository.PlayerRepository;
 import com.svi.service.GameService;
 
 import javax.enterprise.context.ApplicationScoped;
 import javax.inject.Inject;
 import javax.ws.rs.BadRequestException;
 import javax.ws.rs.NotFoundException;
-import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
@@ -19,30 +21,29 @@ import java.util.Objects;
 @ApplicationScoped
 public class GameServiceImpl implements GameService {
     private final GameRepository gameRepository;
+    private final PlayerRepository playerRepository;
+    private final MoveMapper moveMapper;
 
     protected GameServiceImpl() {
-        this(null);
+        this(null, null, null);
     }
 
     @Inject
-    public GameServiceImpl(GameRepository gameRepository) {
+    public GameServiceImpl(GameRepository gameRepository,
+                           PlayerRepository playerRepository,
+                           MoveMapper moveMapper) {
         this.gameRepository = gameRepository;
+        this.playerRepository = playerRepository;
+        this.moveMapper = moveMapper;
     }
 
     @Override
     public void saveMove(SaveMoveRequest request) {
         validateLocationIsFree(request.getGameId(), request.getLocation());
 
-        Move move = new Move(
-                request.getGameId(),
-                request.getPlayerId(),
-                request.getPlayerName(),
-                request.getSymbol(),
-                request.getLocation(),
-                request.getDateSave()
-        );
+        Move move = moveMapper.toModel(request);
 
-        gameRepository.savePlayerGame(request.getPlayerId(), request.getGameId());
+        playerRepository.savePlayerGame(request.getPlayerId(), request.getGameId());
         gameRepository.saveMove(move);
     }
 
@@ -59,17 +60,6 @@ public class GameServiceImpl implements GameService {
     }
 
     @Override
-    public List<GameResponse> getAllGames() {
-        List<GameResponse> games = new ArrayList<>();
-
-        for (String gameId : gameRepository.getAllGameIds()) {
-            games.add(new GameResponse(gameId));
-        }
-
-        return games;
-    }
-
-    @Override
     public List<MoveResponse> getMoves(String gameId) {
         if (!gameRepository.gameFileExists(gameId)) {
             throw new NotFoundException();
@@ -80,19 +70,6 @@ public class GameServiceImpl implements GameService {
                 Move::getDateSave,
                 Comparator.nullsLast(Comparator.naturalOrder())));
 
-        List<MoveResponse> moves = new ArrayList<>();
-
-        for (Move move : moveList) {
-            moves.add(new MoveResponse(
-                    move.getGameId(),
-                    move.getPlayerId(),
-                    move.getPlayerName(),
-                    move.getSymbol(),
-                    move.getLocation(),
-                    move.getDateSave()
-            ));
-        }
-
-        return moves;
+        return moveMapper.toResponseList(moveList);
     }
 }

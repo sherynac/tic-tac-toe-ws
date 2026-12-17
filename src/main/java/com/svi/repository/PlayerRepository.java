@@ -6,6 +6,7 @@ import java.util.List;
 
 public interface PlayerRepository {
     boolean playerExists(String playerId);
+    void savePlayerGame(String playerId, String gameId);
     List<Player> getAllPlayers();
     List<String> getPlayerGames(String playerId);
 }
