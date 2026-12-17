@@ -1,6 +1,7 @@
 package com.svi.dto.request;
 
 import com.svi.constant.DateFormats;
+import com.svi.constant.GameFileFormat;
 import com.svi.util.UuidValidator;
 
 import javax.json.bind.annotation.JsonbDateFormat;
@@ -26,7 +27,7 @@ public class SaveMoveRequest {
     private String playerId;
 
     @NotBlank
-    @Pattern(regexp = "^[^,\\r\\n]*$", message = "playerName must not contain commas or line breaks")
+    @Pattern(regexp = GameFileFormat.PLAYER_NAME_PATTERN, message = "playerName must not contain commas or line breaks")
     @JsonbProperty("playerName")
     private String playerName;
 
