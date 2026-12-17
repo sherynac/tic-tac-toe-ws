@@ -2,6 +2,7 @@ package com.svi.tictactoe.repository.impl;
 
 import com.svi.tictactoe.config.RecordsConfig;
 import com.svi.tictactoe.constant.DateFormats;
+import com.svi.tictactoe.constant.GameFileFormat;
 import com.svi.tictactoe.models.Move;
 import com.svi.tictactoe.repository.GameRepository;
 import com.svi.tictactoe.util.RecordFiles;
@@ -66,7 +67,7 @@ public class GameRepositoryImpl implements GameRepository {
 
         LocalDateTime dateSave = move.getDateSave();
 
-        String line = String.join(",",
+        String line = String.join(GameFileFormat.FILE_DELIMITER,
                 move.getGameId(),
                 move.getPlayerId(),
                 move.getPlayerName(),
@@ -115,7 +116,7 @@ public class GameRepositoryImpl implements GameRepository {
 
         for (Path file : RecordFiles.list(recordsDirectory())) {
             String firstLine = RecordFiles.firstNonEmptyLine(file);
-            if (firstLine != null && firstLine.split(",", -1).length >= 5) {
+            if (firstLine != null && firstLine.split(GameFileFormat.FILE_DELIMITER, -1).length >= 5) {
                 gameIds.add(RecordFiles.id(file));
             }
         }
@@ -133,15 +134,15 @@ public class GameRepositoryImpl implements GameRepository {
                     continue;
                 }
 
-                String[] parts = line.split(",", 6);
+                String[] parts = line.split(GameFileFormat.FILE_DELIMITER, GameFileFormat.SIZE);
 
                 moves.add(new Move(
-                        parts[0],
-                        parts[1],
-                        parts[2],
-                        parts[3].charAt(0),
-                        Integer.parseInt(parts[4]),
-                        parseDateSave(parts[5])));
+                        parts[GameFileFormat.GAME_ID_INDEX],
+                        parts[GameFileFormat.PLAYER_ID_INDEX],
+                        parts[GameFileFormat.PLAYER_NAME_INDEX],
+                        parts[GameFileFormat.SYMBOL_INDEX].charAt(0),
+                        Integer.parseInt(parts[GameFileFormat.LOCATION_INDEX]),
+                        parseDateSave(parts[GameFileFormat.DATE_INDEX])));
             }
         } catch (IOException e) {
             throw new UncheckedIOException(e);

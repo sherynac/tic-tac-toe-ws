@@ -1,6 +1,7 @@
 package com.svi.tictactoe.repository.impl;
 
 import com.svi.tictactoe.config.RecordsConfig;
+import com.svi.tictactoe.constant.GameFileFormat;
 import com.svi.tictactoe.models.Player;
 import com.svi.tictactoe.repository.PlayerRepository;
 import com.svi.tictactoe.util.RecordFiles;
@@ -53,7 +54,7 @@ public class PlayerRepositoryImpl implements PlayerRepository {
                 continue;
             }
 
-            if (firstLine.contains(",")) {
+            if (firstLine.contains(GameFileFormat.FILE_DELIMITER)) {
                 gameFiles.add(file);
             } else {
                 playerIds.add(RecordFiles.id(file));
@@ -84,13 +85,13 @@ public class PlayerRepositoryImpl implements PlayerRepository {
                     continue;
                 }
 
-                String[] parts = line.split(",", 6);
-                if (parts.length < 2 || !playerIds.contains(parts[1])) {
+                String[] parts = line.split(GameFileFormat.FILE_DELIMITER, GameFileFormat.SIZE);
+                if (parts.length < 2 || !playerIds.contains(parts[GameFileFormat.PLAYER_ID_INDEX])) {
                     continue;
                 }
 
-                if (parts.length >= 6 && !parts[2].trim().isEmpty()) {
-                    playerNames.put(parts[1], parts[2].trim());
+                if (parts.length >= GameFileFormat.SIZE && !parts[GameFileFormat.PLAYER_NAME_INDEX].trim().isEmpty()) {
+                    playerNames.put(parts[GameFileFormat.PLAYER_ID_INDEX], parts[GameFileFormat.PLAYER_NAME_INDEX].trim());
                 }
             }
         } catch (IOException e) {
