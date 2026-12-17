@@ -65,18 +65,4 @@ public class GameController {
                 .entity(response)
                 .build();
     }
-
-    @GET
-    @Produces(MediaType.APPLICATION_JSON)
-    public Response getAllGames() {
-        List<GameResponse> games = gameService.getAllGames();
-
-        ApiResponse<GameResponse> response = new ApiResponse<>(games, SuccessMessages.FOUND_RECORD);
-
-        return Response
-                .status(Response.Status.OK)
-                .entity(response)
-                .build();
-    }
-
 }
